@@ -196,7 +196,7 @@ def train_tagger(span_train, lexicon, max_n, seed=42):
         y.extend(labels)
     model = Pipeline([
         ("features", DictVectorizer(sparse=True)),
-        ("clf", LogisticRegression(max_iter=100, C=1.0, n_jobs=-1)),
+        ("clf", LogisticRegression(max_iter=100, C=1.0)),
     ])
     model.fit(X, y)
     return model
